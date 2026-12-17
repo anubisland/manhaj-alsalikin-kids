@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة منهج السالكين للناشئة (9 – 12 سنة) | سلسلة الطهارة والصلاة</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- ==================== PLATFORM HOME VIEW ==================== -->
+    <div id="homeView">
+      <header class="hero">
+        <div class="hero-top">
+          <div class="badges">
+            <span class="badge gold">📖 منهج السالكين للشيخ السعدي</span>
+            <span class="badge">🎯 للناشئة (9 – 12 سنة)</span>
+            <span class="badge">🏡 سلسلة عائلة يوسف ومريم (10 دروس)</span>
+          </div>
+        </div>
+        <h1>منصة «منهج السالكين» للناشئة</h1>
+        <p>
+          سلسلة تعليمية تفاعلية ومصوّرة ومسموعة تبسّط فقه الطهارة والصلاة في <strong>10 دروس</strong> ممتعة،
+          ببطولة <strong>يوسف (10 سنوات)</strong> وأخته <strong>مريم (9 سنوات)</strong> مع أسرتهما الدافئة، وبصحبة كتاب PDF واختبار عملي لكل درس.
+        </p>
+        <div class="hero-actions">
+          <button id="openLesson1Btn" class="btn btn-gold">▶ ابدأ الدرس الأول: أسرار الوضوء</button>
+          <a href="pdf/manhaj-alsalikin-complete-book-10-lessons.pdf" target="_blank" rel="noopener" class="btn btn-light">📚 الكتاب الجامع (32 صفحة • 40 صورة PDF)</a>
+          <a href="pdf/manhaj-alsalikin-book1-taharah-complete.pdf" target="_blank" rel="noopener" class="btn btn-light">💧 كتاب الطهارة الكامل (PDF)</a>
+        </div>
+      </header>
+
+      <!-- Family Cast Section -->
+      <section class="card family-card">
+        <div class="family-layout">
+          <div class="family-img-wrap">
+            <img src="assets/concepts/family_cast_sheet.jpg" alt="عائلة يوسف ومريم" />
+          </div>
+          <div class="family-info">
+            <h2>🏡 أبطال السلسلة: عائلة يوسف ومريم (7 شخصيات)</h2>
+            <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 12px;">
+              تتنوّع المواقف في كل درس بين <strong>يوسف</strong> وأخته <strong>مريم</strong> مع الوالدين والأخ الأكبر والجد والجدة، ليعيش الطفل تجربة أسرية دافئة بدون ملل:
+            </p>
+            <div class="cast-pills" id="castPills"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero Progress & Stars Dashboard -->
+      <section class="card progress-dashboard">
+        <div class="progress-top">
+          <div>
+            <h2 style="margin-bottom: 4px;">🏆 لوحة إنجاز البطل (تُحفظ تلقائياً على جهازك)</h2>
+            <p id="progressSubtitle" style="color: var(--muted); font-size: 0.92rem;">أكمل تحدّي البطل في كل درس لتجمع حتى 40 نجمة وتختم السلسلة الأولى!</p>
+          </div>
+          <div class="progress-stats">
+            <span class="stat-pill gold" id="totalStarsPill">⭐ 0 / 40 نجمة</span>
+            <span class="stat-pill emerald" id="completedLessonsPill">✅ 0 / 10 دروس</span>
+            <button id="openCertModalBtn" class="btn btn-gold" style="padding: 7px 15px; font-size: 0.88rem; border-radius: 999px;">🎓 شهادة البطل</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <!-- Curriculum Filters & Grid -->
+      <section class="curriculum-section">
+        <div class="curriculum-header">
+          <div>
+            <h2 style="color: var(--emerald-dark); font-size: 1.4rem;">📚 فهرس السلسلة الأولى (10 دروس مكتملة!)</h2>
+            <p style="color: var(--muted); font-size: 0.94rem;">جميع الدروس العشرة جاهزة الآن للتعلّم والاستماع والاختبار وتحميل كتب الـ PDF!</p>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">الكل (10)</button>
+            <button class="filter-btn" data-filter="taharah">💧 كتاب الطهارة (4)</button>
+            <button class="filter-btn" data-filter="salah">🕌 كتاب الصلاة (6)</button>
+          </div>
+        </div>
+
+        <div class="lessons-grid" id="lessonsGrid"></div>
+      </section>
+    </div>
+
+    <!-- ==================== LESSON PLAYER VIEW ==================== -->
+    <div id="lessonView" style="display: none;">
+      <div class="top-back-bar">
+        <button id="backHomeBtn" class="btn btn-outline">→ العودة إلى فهرس الدروس العشرة</button>
+        <span id="lessonTopMeta" class="badge-inline"></span>
+      </div>
+
+      <header class="hero">
+        <div class="hero-top">
+          <div class="badges">
+            <span class="badge gold" id="lessonSectionBadge"></span>
+            <span class="badge" id="lessonCastBadge"></span>
+          </div>
+        </div>
+        <h1 id="lessonTitle"></h1>
+        <p id="lessonSubtitle"></p>
+        <div class="hero-actions">
+          <button id="playFullStoryBtn" class="btn btn-gold">▶ استمع للقصة كاملة بالصوت</button>
+          <button id="openVideoTabBtn" class="btn btn-light">🎬 شاهد القصة فيديو (MP4)</button>
+          <a id="downloadPdfLink" href="#" download class="btn btn-light">📄 تحميل الكتاب المصوّر (PDF)</a>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="أقسام الدرس">
+        <button class="tab-btn active" data-tab="story">📖 الحوار التفاعلي</button>
+        <button class="tab-btn" data-tab="video">🎬 القصة فيديو (MP4)</button>
+        <button class="tab-btn" data-tab="summary">📜 المتن والخلاصة</button>
+        <button class="tab-btn" data-tab="quiz">🏆 تحدّي البطل</button>
+      </nav>
+
+      <!-- Tab 1: Interactive Dialogue -->
+      <section id="tab-story" class="tab-panel active">
+        <div class="story-card">
+          <div class="scene-progress-bar">
+            <div class="scene-title-label" id="sceneTitleLabel"></div>
+            <div class="scene-dots" id="sceneDots"></div>
+          </div>
+
+          <div class="scene-image-wrap">
+            <img id="sceneImage" src="" alt="مشهد من الدرس" />
+            <span class="scene-caption-chip" id="sceneCaptionChip"></span>
+          </div>
+
+          <div class="dialogue-area">
+            <div class="dialogue-toolbar">
+              <span style="color: var(--muted); font-weight: 700; font-size: 0.94rem;">
+                اضغط على زر الصوت للاستماع لكل شخصية، أو شغّل حوار المشهد كاملاً:
+              </span>
+              <button id="playSceneBtn" class="btn btn-emerald" style="padding: 8px 16px; font-size: 0.9rem;">
+                🔊 تشغيل حوار هذا المشهد
+              </button>
+            </div>
+
+            <div class="bubble yusuf" id="bubbleYusuf">
+              <div class="bubble-header">
+                <div class="speaker">
+                  <span class="speaker-avatar" id="heroAvatar">👦</span>
+                  <span id="heroNameLabel">يوسف (10 سنوات)</span>
+                </div>
+                <button class="audio-pill" id="playYusufBtn">▶ استمع ليوسف</button>
+              </div>
+              <p class="bubble-text" id="yusufText"></p>
+            </div>
+
+            <div class="bubble father" id="bubblePartner">
+              <div class="bubble-header">
+                <div class="speaker">
+                  <span class="speaker-avatar" id="partnerAvatar">🧔</span>
+                  <span id="partnerNameLabel"></span>
+                </div>
+                <button class="audio-pill" id="playPartnerBtn">▶ استمع</button>
+              </div>
+              <p class="bubble-text" id="partnerText"></p>
+            </div>
+
+            <div class="scene-tip" id="sceneTip"></div>
+          </div>
+
+          <div class="scene-nav">
+            <button id="prevSceneBtn" class="btn btn-outline">→ المشهد السابق</button>
+            <span id="sceneCounter" style="font-weight: 800; color: var(--muted);">1 / 4</span>
+            <button id="nextSceneBtn" class="btn btn-emerald">المشهد التالي ←</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Video -->
+      <section id="tab-video" class="tab-panel">
+        <div class="card" id="videoCardContainer"></div>
+      </section>
+
+      <!-- Tab 3: Matn & Golden Summary -->
+      <section id="tab-summary" class="tab-panel">
+        <div class="card">
+          <h2>📖 الدليل الشرعي ومتن «منهج السالكين»</h2>
+          <div class="quran-box">
+            <div class="quran-text" id="evidenceText"></div>
+            <div class="quran-ref" id="evidenceTitle"></div>
+          </div>
+          <div class="matn-box">
+            <div class="matn-label">من كتاب «منهج السالكين وتوضيح الفقه في الدين» للشيخ عبد الرحمن بن ناصر السعدي رحمه الله:</div>
+            <p class="matn-text" id="matnText"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 id="summaryHeading"></h2>
+          <div class="furood-grid" id="summaryGrid"></div>
+        </div>
+
+        <div class="card">
+          <h2>⚖️ مقارنة سريعة لتثبيت الفهم</h2>
+          <div class="compare-grid" id="compareGrid"></div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Quiz -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="card">
+          <div class="quiz-header">
+            <h2>🏆 تحدّي البطل: مواقف عملية</h2>
+            <span class="score-pill" id="scorePill">النتيجة: 0 / 4</span>
+          </div>
+          <p style="color: var(--muted); margin-bottom: 18px;">
+            اقرأ كل موقف بتركيز واختر الإجابة الصحيحة بناءً على ما تعلّمته في الدرس:
+          </p>
+          <div id="quizContainer"></div>
+          <div class="quiz-result-banner" id="quizResultBanner">
+            <h3 id="quizResultTitle" style="font-size: 1.45rem; margin-bottom: 8px;"></h3>
+            <p id="quizResultDesc" style="margin-bottom: 16px;"></p>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button id="resetQuizBtn" class="btn btn-light">🔄 أعد التحدّي</button>
+              <button id="nextLessonBtn" class="btn btn-gold">انتقل للدرس التالي ←</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      منصة «منهج السالكين للناشئة» (9 – 12 سنة) — تطبيق تفاعلي صوتي + أفلام كرتونية + كتب PDF للطباعة
+    </footer>
+  </div>
+
+  <!-- Printable Golden Certificate Modal -->
+  <div id="certModal" class="cert-modal" style="display: none;">
+    <div class="cert-dialog">
+      <div class="cert-controls no-print">
+        <input id="studentNameInput" type="text" placeholder="اكتب اسم البطل هنا (مثلاً: يوسف أحمد)..." class="cert-input" />
+        <button id="printCertBtn" class="btn btn-gold" style="padding: 9px 18px;">🖨️ طباعة / حفظ PDF</button>
+        <button id="closeCertBtn" class="btn btn-outline" style="padding: 9px 14px;">✕ إغلاق</button>
+      </div>
+      <div id="printableCert" class="cert-paper">
+        <div class="cert-border">
+          <div class="cert-tag">🏆 شهادة تفوّق وإتقان • سلسلة منهج السالكين للناشئة</div>
+          <h2>شهادة البطل</h2>
+          <p class="cert-lead">تشهد منصة «منهج السالكين للناشئة» بأن البطل / البطلة:</p>
+          <div class="cert-name" id="certStudentName">اسم البطل</div>
+          <p class="cert-body">
+            قد أتمّ بنجاح دراسة سلسلة <strong>«كتاب الطهارة وكتاب الصلاة»</strong> المبسّطة من كتاب
+            <em>منهج السالكين وتوضيح الفقه في الدين</em> للشيخ عبد الرحمن بن ناصر السعدي رحمه الله،
+            وحصل على <strong id="certStarsText">0 / 40 نجمة</strong>.
+          </p>
+          <div class="cert-footer-row">
+            <span>📖 منهج السالكين للناشئة (9 – 12 سنة)</span>
+            <span>⭐ بارك الله فيك ونفع بك!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="lessons-data.js?v=23"></script>
+  <script src="app.js?v=23"></script>
+</body>
+</html>

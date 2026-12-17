@@ -1,0 +1,30 @@
+# Exclude scripts, intermediate folders, and all non-production drafts
+scripts/
+__pycache__/
+*.pyc
+character-concepts.html
+font-showcase.html
+pdf/*.html
+.DS_Store
+Thumbs.db
+
+# Allowlist ONLY the 10 final HD Pro episodes in video/
+video/*
+!video/lesson1_2d_final_pro.mp4
+!video/lesson2_2d_final_pro.mp4
+!video/lesson3_2d_final_pro.mp4
+!video/lesson4_2d_final_pro.mp4
+!video/lesson5_2d_final_pro.mp4
+!video/lesson6_2d_final_pro.mp4
+!video/lesson7_2d_final_pro.mp4
+!video/lesson8_2d_final_pro.mp4
+!video/lesson9_2d_final_pro.mp4
+!video/lesson10_2d_final_pro.mp4
+
+# Keep only production audio, images, fonts, and official family cast sheet
+assets/audio/v_*.mp3
+assets/concepts/*
+!assets/concepts/family_cast_sheet.jpg
+assets/images/*_old.jpg
+assets/images/*_v1.jpg
+assets/images/*_v2.jpg
