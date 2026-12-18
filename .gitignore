@@ -28,3 +28,5 @@ assets/concepts/*
 assets/images/*_old.jpg
 assets/images/*_v1.jpg
 assets/images/*_v2.jpg
+public/
+.firebase/
