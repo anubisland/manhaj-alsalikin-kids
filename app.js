@@ -88,7 +88,7 @@ function renderProgressDashboard() {
   if (compEl) compEl.textContent = `✅ ${completedCount} / ${LESSONS.length} دروس`;
   if (fillEl) fillEl.style.width = `${pct}%`;
   if (subEl && completedCount === LESSONS.length) {
-    subEl.textContent = "🎉 مبارك يا بطل! لقد أتممت جميع الدروس العشرة الأولى من منهج السالكين!";
+    subEl.textContent = `🎉 مبارك يا بطل! لقد أتممت جميع الدروس (${LESSONS.length} درساً) من منهج السالكين للناشئة!`;
   }
 }
 

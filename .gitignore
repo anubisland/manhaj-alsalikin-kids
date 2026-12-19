@@ -8,7 +8,7 @@ pdf/*.html
 .DS_Store
 Thumbs.db
 
-# Allowlist ONLY the 10 final HD Pro episodes in video/
+# Allowlist ONLY the 20 final HD Pro episodes in video/
 video/*
 !video/lesson1_2d_final_pro.mp4
 !video/lesson2_2d_final_pro.mp4
@@ -20,6 +20,16 @@ video/*
 !video/lesson8_2d_final_pro.mp4
 !video/lesson9_2d_final_pro.mp4
 !video/lesson10_2d_final_pro.mp4
+!video/lesson11_2d_final_pro.mp4
+!video/lesson12_2d_final_pro.mp4
+!video/lesson13_2d_final_pro.mp4
+!video/lesson14_2d_final_pro.mp4
+!video/lesson15_2d_final_pro.mp4
+!video/lesson16_2d_final_pro.mp4
+!video/lesson17_2d_final_pro.mp4
+!video/lesson18_2d_final_pro.mp4
+!video/lesson19_2d_final_pro.mp4
+!video/lesson20_2d_final_pro.mp4
 
 # Keep only production audio, images, fonts, and official family cast sheet
 assets/audio/v_*.mp3
