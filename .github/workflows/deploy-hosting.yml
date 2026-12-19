@@ -1,0 +1,61 @@
+# Redeploys manhaj-alsalikin-kids.elwazir.org on every push to main, so the live site never lags the repo.
+#
+# FIREBASE_HOSTING_SA is the key of hosting-deploy@manhaj-alsalikin-kids, a service account
+# holding only roles/firebasehosting.admin: it can publish Hosting releases and
+# nothing else.
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['*.md', 'notebooks/**', 'LICENSE']
+  workflow_dispatch:
+
+# Never cancel a deploy mid-upload; queue the next one behind it.
+concurrency:
+  group: deploy-hosting
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Installed before the key is written, and without install scripts.
+      - name: Install firebase-tools
+        run: npm install -g --ignore-scripts firebase-tools@15.18.0
+
+      - name: Deploy to Firebase Hosting
+        env:
+          FIREBASE_HOSTING_SA: ${{ secrets.FIREBASE_HOSTING_SA }}
+        run: |
+          [ -n "$FIREBASE_HOSTING_SA" ] || { echo "::error::FIREBASE_HOSTING_SA secret is empty"; exit 1; }
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
+          (umask 077; printf '%s' "$FIREBASE_HOSTING_SA" > "$GOOGLE_APPLICATION_CREDENTIALS")
+          bash deploy.sh --project manhaj-alsalikin-kids --non-interactive
+
+      # A 200 is not proof: the SPA rewrite answers 200 for anything. Compare the
+      # served index.html with the one just deployed — it names content-hashed
+      # bundles, so a match means this release is the one live.
+      - name: Check the new release is live
+        run: |
+          served() {
+            for i in 1 2 3 4 5 6; do
+              if curl -fsS "$1?release=$GITHUB_SHA" | cmp -s - "$2"; then echo "$1 serves this release"; return 0; fi
+              sleep 10
+            done
+            echo "::error::$1 does not serve the index.html this run deployed"; return 1
+          }
+          served https://manhaj-alsalikin-kids.elwazir.org/ public/index.html
+
+      - name: Remove credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-sa.json"
