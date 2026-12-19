@@ -42,10 +42,19 @@ jobs:
           (umask 077; printf '%s' "$FIREBASE_HOSTING_SA" > "$GOOGLE_APPLICATION_CREDENTIALS")
           bash deploy.sh --project manhaj-alsalikin-kids --non-interactive
 
-      - name: Check the live site
+      # A 200 is not proof: the SPA rewrite answers 200 for anything. Compare the
+      # served index.html with the one just deployed — it names content-hashed
+      # bundles, so a match means this release is the one live.
+      - name: Check the new release is live
         run: |
-          curl -fsS --retry 3 --retry-delay 5 -o /dev/null https://manhaj-alsalikin-kids.elwazir.org/
-          echo "https://manhaj-alsalikin-kids.elwazir.org/ is live"
+          served() {
+            for i in 1 2 3 4 5 6; do
+              if curl -fsS "$1?release=$GITHUB_SHA" | cmp -s - "$2"; then echo "$1 serves this release"; return 0; fi
+              sleep 10
+            done
+            echo "::error::$1 does not serve the index.html this run deployed"; return 1
+          }
+          served https://manhaj-alsalikin-kids.elwazir.org/ public/index.html
 
       - name: Remove credentials
         if: always()
