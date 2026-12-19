@@ -29,6 +29,10 @@ jobs:
         with:
           persist-credentials: false
 
+      # Installed before the key is written, and without install scripts.
+      - name: Install firebase-tools
+        run: npm install -g --ignore-scripts firebase-tools@15.18.0
+
       - name: Deploy to Firebase Hosting
         env:
           FIREBASE_HOSTING_SA: ${{ secrets.FIREBASE_HOSTING_SA }}
@@ -36,7 +40,6 @@ jobs:
           [ -n "$FIREBASE_HOSTING_SA" ] || { echo "::error::FIREBASE_HOSTING_SA secret is empty"; exit 1; }
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
           (umask 077; printf '%s' "$FIREBASE_HOSTING_SA" > "$GOOGLE_APPLICATION_CREDENTIALS")
-          npm install -g firebase-tools@15.18.0
           bash deploy.sh --project manhaj-alsalikin-kids --non-interactive
 
       - name: Check the live site
