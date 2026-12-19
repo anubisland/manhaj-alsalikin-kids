@@ -30,6 +30,14 @@ video/*
 !video/lesson18_2d_final_pro.mp4
 !video/lesson19_2d_final_pro.mp4
 !video/lesson20_2d_final_pro.mp4
+!video/lesson21_2d_final_pro.mp4
+!video/lesson22_2d_final_pro.mp4
+!video/lesson23_2d_final_pro.mp4
+!video/lesson24_2d_final_pro.mp4
+!video/lesson25_2d_final_pro.mp4
+!video/lesson26_2d_final_pro.mp4
+!video/lesson27_2d_final_pro.mp4
+!video/lesson28_2d_final_pro.mp4
 
 # Keep only production audio, images, fonts, and official family cast sheet
 assets/audio/v_*.mp3
